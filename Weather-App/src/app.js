@@ -22,7 +22,7 @@ async function loadCities() {
 }
 
 // Fetch weather from API
-const apikey = API-KEY
+const apikey = API_KEY
 const apiHost = "open-weather13.p.rapidapi.com";
 
 async function getWeather(city) {
