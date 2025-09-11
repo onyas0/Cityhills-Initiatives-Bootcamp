@@ -1,32 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Weather App</title>
-  <link rel="stylesheet" href="src/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <link rel="stylesheet" href="src/style.css" />
 </head>
 <body>
-  <div class="overlay">
-    <div class="weather-card">
-      <form id="search-form">
-        <input type="text" id="city-input" placeholder="Enter city..." required>
-        <button type="submit">Search</button>
-      </form>
+  <h1 class="app-title">World Cities Weather</h1>
+  <main class="weather-app">
+    <form id="search-form" autocomplete="off">
+      <label for="city-select">Choose a city:</label>
+      <select id="city-select">
+        <option value="">-- Select a city --</option>
+      </select>
+    </form>
 
-      <h2 id="city">--</h2>
-      <p><span id="temperature">--</span>°C</p>
-      <p id="description">--</p>
-      <p>Humidity: <span id="humidity">--</span>%</p>
-      <p>Wind: <span id="wind">--</span> km/h</p>
-      <p id="date">--</p>
-      <img id="icon" src="" alt="weather icon">
-
-      <div id="forecast"></div>
+    <div id="weather-card" aria-live="polite">
+      <h2 id="city"></h2>
+      <p><span id="temperature"></span>°C</p>
+      <p id="description"></p>
     </div>
-  </div>
-
-  <script src="src/app.js"></script>
+  </main>
+  <script src="src/app.js" type="module"></script>
 </body>
 </html>
