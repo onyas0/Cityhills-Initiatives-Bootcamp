@@ -21,23 +21,11 @@ async function loadCities() {
   }
 }
 
-// Fetch weather from API
-const apikey = "API_KEY";
-const apiHost = "open-weather13.p.rapidapi.com";
 
+// Fetch weather from our secure proxy API
 async function getWeather(city) {
-  const url = `https://${apiHost}/city?city=${encodeURIComponent(city)}&lang=EN`;
-
-  const options = {
-    method: "GET",
-    headers: {
-      "x-rapidapi-key": apiKey,
-      "x-rapidapi-host": apiHost,
-    },
-  };
-
   try {
-    const response = await fetch(url, options);
+    const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
     if (!response.ok) throw new Error(`API error: ${response.status}`);
     const data = await response.json();
 
@@ -121,10 +109,3 @@ document.querySelector("#city-select").addEventListener("change", (e) => {
 
 // Load cities on page load
 window.addEventListener("DOMContentLoaded", loadCities);
-
-/*
-  Security & Best Practices:
-  - API key should not be exposed in frontend for production; use a backend proxy or serverless function.
-  - All DOM updates use textContent (not innerHTML) to prevent XSS.
-  - Defensive checks for API response structure.
-*/
