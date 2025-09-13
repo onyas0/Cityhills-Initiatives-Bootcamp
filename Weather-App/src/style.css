@@ -45,7 +45,7 @@ body {
   border: none;
   margin: 0.625rem 0 1.25rem 0;
   font-size: 1rem;
-  outline: none; /* Accessibility: Consider custom focus style for accessibility */
+  outline: none;
 }
 
 #weather-card h2 {
@@ -81,8 +81,3 @@ body {
   }
 
 }
-
-
-/*
-   - Consider custom focus styles for accessibility.
-*/
